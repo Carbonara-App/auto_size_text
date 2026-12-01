@@ -387,8 +387,11 @@ class _AutoSizeTextState extends State<AutoSizeText> {
 
       wordWrapTextPainter.layout(maxWidth: constraints.maxWidth);
 
-      if (wordWrapTextPainter.didExceedMaxLines ||
-          wordWrapTextPainter.width > constraints.maxWidth) {
+      final wordsDoNotFit = wordWrapTextPainter.didExceedMaxLines ||
+          wordWrapTextPainter.width > constraints.maxWidth;
+      wordWrapTextPainter.dispose();
+
+      if (wordsDoNotFit) {
         return false;
       }
     }
@@ -405,9 +408,12 @@ class _AutoSizeTextState extends State<AutoSizeText> {
 
     textPainter.layout(maxWidth: constraints.maxWidth);
 
-    return !(textPainter.didExceedMaxLines ||
+    final textFits = !(textPainter.didExceedMaxLines ||
         textPainter.height > constraints.maxHeight ||
         textPainter.width > constraints.maxWidth);
+    textPainter.dispose();
+
+    return textFits;
   }
 
   Widget _buildText(double fontSize, TextStyle style, int? maxLines) {
